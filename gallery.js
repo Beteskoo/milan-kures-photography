@@ -17,7 +17,7 @@
       navAbout: "O mně",
       heroKicker: "KOLEKCE PODLE LOKALITY",
       heroTitle: "Výpravy v obrazech",
-      heroLead: "Osm míst. Jeden pohled na přírodu.",
+      heroLead: "Příroda na cestách.",
       discoverCollections: "Procházet kolekce",
       collectionsKicker: "CESTY A DOMOV",
       collectionsTitle: "Galerie podle místa",
@@ -58,7 +58,7 @@
       navAbout: "Über mich",
       heroKicker: "SAMMLUNGEN NACH ORT",
       heroTitle: "Reisen in Bildern",
-      heroLead: "Acht Orte. Ein Blick auf die Natur.",
+      heroLead: "Natur unterwegs.",
       discoverCollections: "Sammlungen entdecken",
       collectionsKicker: "REISEN UND HEIMAT",
       collectionsTitle: "Galerie nach Orten",
@@ -99,7 +99,7 @@
       navAbout: "About",
       heroKicker: "COLLECTIONS BY LOCATION",
       heroTitle: "Journeys in pictures",
-      heroLead: "Eight places. One view of nature.",
+      heroLead: "Nature on my travels.",
       discoverCollections: "Explore collections",
       collectionsKicker: "JOURNEYS AND HOME",
       collectionsTitle: "Gallery by location",
@@ -132,12 +132,12 @@
   var currentLightboxIndex = 0;
   var languageTimer = null;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var validFilters = ["vse", "madeira", "spanelsko", "domovina-ceska", "norsko", "uganda", "borneo", "singapur", "costarika"];
   var siteHeader = document.getElementById("site-header");
   var navToggle = document.querySelector(".nav-toggle");
   var siteNav = document.getElementById("site-nav");
   var languageButtons = Array.prototype.slice.call(document.querySelectorAll(".language-button"));
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".location-filter"));
+  var validFilters = filterButtons.map(function (button) { return button.getAttribute("data-location-filter"); });
   var collections = Array.prototype.slice.call(document.querySelectorAll(".location-collection"));
   var photoCards = Array.prototype.slice.call(document.querySelectorAll(".location-photo-card"));
   var locationStatus = document.getElementById("location-status");
