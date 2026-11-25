@@ -3,6 +3,7 @@
 
   var translations = {
     cs: {
+      footerCredit: "Web vytvořil a spravuje Daniel Kureš",
       documentTitle: "O mně | Milan Kureš",
       description: "Příběh Milana Kureše, fotografa ptáků a přírody.",
       skipLink: "Přejít na obsah",
@@ -49,6 +50,7 @@
       backHome: "Zpět na úvod"
     },
     de: {
+      footerCredit: "Website erstellt und betreut von Daniel Kureš",
       documentTitle: "Über mich | Milan Kureš",
       description: "Die Geschichte von Milan Kureš, Fotograf für Vögel und Natur.",
       skipLink: "Zum Inhalt springen",
@@ -95,6 +97,7 @@
       backHome: "Zur Startseite"
     },
     en: {
+      footerCredit: "Website created and maintained by Daniel Kureš",
       documentTitle: "About | Milan Kureš",
       description: "The story of Milan Kureš, a bird and nature photographer.",
       skipLink: "Skip to content",

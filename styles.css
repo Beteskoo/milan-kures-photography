@@ -1532,6 +1532,20 @@ a:focus-visible {
   letter-spacing: 0.08em;
 }
 
+.footer-credits {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+
+.footer-credit {
+  color: var(--white);
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+  line-height: 1.45;
+}
+
 .footer-layout a {
   display: flex;
   justify-self: end;
@@ -2185,8 +2199,11 @@ body.language-entering [data-i18n]:not(.skip-link) {
     grid-template-columns: 1fr auto;
   }
 
-  .footer-layout p {
-    display: none;
+  .footer-credits {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-items: start;
+    text-align: start;
   }
 
   .lightbox[open] {

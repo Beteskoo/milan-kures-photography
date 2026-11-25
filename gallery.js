@@ -3,6 +3,7 @@
 
   var translations = {
     cs: {
+      footerCredit: "Web vytvořil a spravuje Daniel Kureš",
       documentTitle: "Galerie podle lokalit | Milan Kureš",
       description: "Fotografické kolekce Milana Kureše uspořádané podle lokalit.",
       skipLink: "Přejít na obsah",
@@ -44,6 +45,7 @@
       nextPhoto: "Další fotografie",
     },
     de: {
+      footerCredit: "Website erstellt und betreut von Daniel Kureš",
       documentTitle: "Galerie nach Orten | Milan Kureš",
       description: "Die fotografischen Sammlungen von Milan Kureš, nach Orten geordnet.",
       skipLink: "Zum Inhalt springen",
@@ -85,6 +87,7 @@
       nextPhoto: "Nächste Fotografie",
     },
     en: {
+      footerCredit: "Website created and maintained by Daniel Kureš",
       documentTitle: "Gallery by location | Milan Kureš",
       description: "Milan Kureš photography collections arranged by location.",
       skipLink: "Skip to content",
