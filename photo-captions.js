@@ -32,7 +32,7 @@
     "Husička vdovka": {"latin": "Dendrocygna viduata", "de": "Witwenpfeifgans", "en": "White-faced Whistling Duck", "kind": "bird"},
     "Ibis posvátný": {"latin": "Threskiornis aethiopicus", "de": "Pharaonenibis", "en": "African Sacred Ibis", "kind": "bird"},
     "Impala jižní": {"latin": "Aepyceros melampus", "de": "Impala", "en": "Impala", "kind": "animal"},
-    "Jelen": {"latin": "Cervidae", "de": "Hirsch", "en": "Deer", "kind": "group", "roman": true},
+    "Jelen sika": {"latin": "Cervus nippon", "de": "Sikahirsch", "en": "Sika Deer", "kind": "animal"},
     "Jestřábek pestrý": {"latin": "Kaupifalco monogrammicus", "de": "Kuckuckshabicht", "en": "Lizard Buzzard", "kind": "bird"},
     "Jeřáb královský": {"latin": "Balearica regulorum", "de": "Grauhals-Kronenkranich", "en": "Grey Crowned Crane", "kind": "bird"},
     "Jeřáb popelavý": {"latin": "Grus grus", "de": "Kranich", "en": "Common Crane", "kind": "bird"},
