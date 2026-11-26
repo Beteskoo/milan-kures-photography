@@ -35,7 +35,7 @@
       categoryMadeira: "Madeira",
       galleryKicker: "VÝBĚR Z GALERIE",
       galleryTitle: "Příběhy z přírody",
-      galleryNote: "Kliknutím otevřete fotografii přes celou obrazovku.",
+      photoOpenHint: "Zvětšit fotografii",
       openLocationGallery: "Otevřít všechny lokality",
       galleryFilterLabel: "Filtrovat galerii",
       filterAll: "Vše",
@@ -101,7 +101,7 @@
       categoryMadeira: "Madeira",
       galleryKicker: "AUSGEWÄHLTE FOTOGRAFIEN",
       galleryTitle: "Geschichten aus der Natur",
-      galleryNote: "Klicken Sie auf ein Bild, um es im Vollbild zu öffnen.",
+      photoOpenHint: "Foto vergrößern",
       openLocationGallery: "Alle Orte öffnen",
       galleryFilterLabel: "Galerie filtern",
       filterAll: "Alle",
@@ -167,7 +167,7 @@
       categoryMadeira: "Madeira",
       galleryKicker: "SELECTED PHOTOGRAPHS",
       galleryTitle: "Stories from nature",
-      galleryNote: "Click a photograph to open it full screen.",
+      photoOpenHint: "Enlarge photo",
       openLocationGallery: "View all locations",
       galleryFilterLabel: "Filter the gallery",
       filterAll: "All",
@@ -204,6 +204,7 @@
 
   var currentLanguage = "cs";
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var photoHoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   var siteHeader = document.getElementById("site-header");
   var navToggle = document.querySelector(".nav-toggle");
   var siteNav = document.getElementById("site-nav");
@@ -317,6 +318,17 @@
     lightboxImage.alt = photoAlt || lightboxTitle.textContent;
   }
 
+  function updatePhotoOpenHints() {
+    var hint = text("photoOpenHint");
+    photoCards.forEach(function (card) {
+      if (photoHoverPointer.matches) {
+        card.setAttribute("title", hint);
+      } else {
+        card.removeAttribute("title");
+      }
+    });
+  }
+
   function applyLanguage(language) {
     if (!translations[language]) {
       language = "cs";
@@ -354,6 +366,7 @@
     updateMenuLabel();
     updateHeroLocation();
     updateGalleryCount();
+    updatePhotoOpenHints();
     if (lightbox.open) {
       updateLightbox();
     }
@@ -495,6 +508,11 @@
     });
   }
 
+  if (typeof photoHoverPointer.addEventListener === "function") {
+    photoHoverPointer.addEventListener("change", updatePhotoOpenHints);
+  } else if (typeof photoHoverPointer.addListener === "function") {
+    photoHoverPointer.addListener(updatePhotoOpenHints);
+  }
   navToggle.addEventListener("click", toggleMenu);
   Array.prototype.forEach.call(siteNav.querySelectorAll("a"), function (link) {
     link.addEventListener("click", closeMenu);

@@ -711,13 +711,6 @@ a:focus-visible {
   background: var(--paper-deep);
 }
 
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 48px;
-}
-
 .gallery-section .section-heading h2 {
   letter-spacing: calc(-0.055em + 1px);
   line-height: 1.08;
@@ -725,14 +718,6 @@ a:focus-visible {
 
 .section-heading .section-kicker {
   margin: 0 0 18px;
-}
-
-.section-note {
-  max-width: 300px;
-  margin: 0 0 8px;
-  color: rgba(17, 25, 20, 0.56);
-  font-size: 0.76rem;
-  line-height: 1.6;
 }
 
 .gallery-toolbar {
@@ -1859,16 +1844,6 @@ body.language-entering [data-i18n]:not(.skip-link) {
 
   .category-links svg {
     display: none;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .section-note {
-    max-width: 100%;
   }
 
   .photo-card-tall,
