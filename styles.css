@@ -1614,7 +1614,7 @@ a:focus-visible {
   margin-top: 17px;
 }
 
-.lightbox figcaption span {
+.lightbox figcaption > span {
   color: var(--moss);
   font-size: 0.58rem;
   font-weight: 800;
@@ -1626,6 +1626,16 @@ a:focus-visible {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.25rem;
   font-weight: 400;
+}
+
+.scientific-name {
+  font-weight: 400;
+}
+
+.photo-meta .scientific-name,
+.lightbox figcaption .scientific-name {
+  font-size: 0.8em;
+  letter-spacing: normal;
 }
 
 .lightbox-close,

@@ -41,9 +41,6 @@
       filterAll: "Vše",
       madeiraKicker: "MADEIRA · TESTOVACÍ KOLEKCE",
       madeiraIntro: "Výběr snímků z kolekce Madeira.",
-      photoJay: "Sojka obecná",
-      photoTit: "Sýkora uhelníček",
-      photoDeer: "Jelen",
       photoVltava: "Meandr Vltavy",
       photoBohemia: "České Švýcarsko",
       altJay: "Sojka obecná mezi větvemi jehličnanu",
@@ -110,9 +107,6 @@
       filterAll: "Alle",
       madeiraKicker: "MADEIRA · TESTKOLLEKTION",
       madeiraIntro: "Eine Auswahl aus der Madeira-Sammlung.",
-      photoJay: "Eichelhäher",
-      photoTit: "Tannenmeise",
-      photoDeer: "Hirsch",
       photoVltava: "Moldau-Schleife",
       photoBohemia: "Böhmische Schweiz",
       altJay: "Ein Eichelhäher zwischen den Zweigen eines Nadelbaums",
@@ -179,9 +173,6 @@
       filterAll: "All",
       madeiraKicker: "MADEIRA · TEST COLLECTION",
       madeiraIntro: "A selection from the Madeira collection.",
-      photoJay: "Eurasian jay",
-      photoTit: "Coal tit",
-      photoDeer: "Deer",
       photoVltava: "Vltava meander",
       photoBohemia: "Bohemian Switzerland",
       altJay: "A Eurasian jay among conifer branches",
@@ -315,10 +306,15 @@
     var category = text(card.getAttribute("data-category-key"));
     lightboxCategory.textContent = category;
     lightboxCategory.hidden = !caption && !titleKey;
-    lightboxTitle.textContent = caption ? caption.textContent : titleKey ? text(titleKey) : category;
-    lightboxTitle.lang = caption ? caption.lang : currentLanguage;
+    if (caption && window.milanPhotoCaptions) {
+      window.milanPhotoCaptions.copy(caption, lightboxTitle);
+    } else {
+      lightboxTitle.textContent = caption ? caption.textContent : titleKey ? text(titleKey) : category;
+      lightboxTitle.lang = caption ? caption.lang : currentLanguage;
+    }
     lightboxImage.lang = lightboxTitle.lang;
-    lightboxImage.alt = caption ? caption.textContent : titleKey ? text(card.getAttribute("data-alt-key")) : category;
+    var photoAlt = card.querySelector("img").alt;
+    lightboxImage.alt = photoAlt || lightboxTitle.textContent;
   }
 
   function applyLanguage(language) {
@@ -346,6 +342,9 @@
       element.setAttribute("aria-label", text(element.getAttribute("data-i18n-aria-label")));
     });
 
+    if (window.milanPhotoCaptions) {
+      window.milanPhotoCaptions.translatePage(language);
+    }
     languageButtons.forEach(function (button) {
       var isActive = button.getAttribute("data-language") === language;
       button.classList.toggle("is-active", isActive);

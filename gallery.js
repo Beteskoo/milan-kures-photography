@@ -223,8 +223,12 @@
     lightboxCategory.textContent = text(card.getAttribute("data-location-key"));
     var captionId = card.getAttribute("aria-labelledby");
     var caption = captionId ? document.getElementById(captionId) : null;
-    lightboxTitle.textContent = caption ? caption.textContent : card.getAttribute("data-sequence");
-    lightboxTitle.lang = caption ? caption.lang : currentLanguage;
+    if (caption && window.milanPhotoCaptions) {
+      window.milanPhotoCaptions.copy(caption, lightboxTitle);
+    } else {
+      lightboxTitle.textContent = caption ? caption.textContent : card.getAttribute("data-sequence");
+      lightboxTitle.lang = caption ? caption.lang : currentLanguage;
+    }
     lightboxImage.lang = lightboxTitle.lang;
     lightboxImage.alt = caption ? caption.textContent : lightboxCategory.textContent + ", " + lightboxTitle.textContent;
   }
@@ -246,6 +250,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria-label]"), function (element) {
       element.setAttribute("aria-label", text(element.getAttribute("data-i18n-aria-label")));
     });
+    if (window.milanPhotoCaptions) {
+      window.milanPhotoCaptions.translatePage(language);
+    }
     languageButtons.forEach(function (button) {
       var active = button.getAttribute("data-language") === language;
       button.classList.toggle("is-active", active);
